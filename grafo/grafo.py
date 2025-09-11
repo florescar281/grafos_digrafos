@@ -1,5 +1,5 @@
-from vertice import Vertice
-from arista import Arista
+from .vertice import Vertice
+from .arista import Arista
 
 class Grafo:
     def __init__(self, dirigido=False):
