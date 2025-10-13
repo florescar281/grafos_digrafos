@@ -6,21 +6,26 @@ class Grafo:
         self.vertices = {}
         self.aristas = []
         self.dirigido = dirigido
-        self.contador_id = 0
+        self.contador_id_vert = 0
+        self.contador_id_ari = 0
     
     def agregar_vertice(self, etiqueta=None, datos=None):
-        vertice_id = self.contador_id
+        vertice_id = self.contador_id_vert
         vertice = Vertice(vertice_id, etiqueta, datos)
         self.vertices[vertice_id] = vertice
-        self.contador_id += 1
+        self.contador_id_vert += 1
         return vertice_id
     
-    def agregar_arista(self, origen, destino, peso=1):
+    def agregar_arista(self, origen, destino, peso=1, etiqueta=None):
+
+        arista_id = self.contador_id_ari
+
         if origen not in self.vertices or destino not in self.vertices:
             raise ValueError("Vértices no existen")
         
-        arista = Arista(origen, destino, peso, self.dirigido)
+        arista = Arista(arista_id, origen, destino, peso, self.dirigido, etiqueta)
         self.aristas.append(arista)
+        self.contador_id_ari += 1
         
         # Agregar vecinos
         self.vertices[origen].agregar_vecino(destino, peso, self.dirigido)
